@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gunung Api - a volcanic voxel sandbox</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="game" aria-label="Gunung Api: mine and build on a volcanic island while the lava line rises"></canvas>
+<div id="vignette"></div>
+<div id="flash"></div>
+
+<div id="hud" class="hidden">
+  <div id="topbar">
+    <div class="chip healthChip">
+      <div class="label">HEALTH</div>
+      <div class="healthRow">
+        <div class="bar"><div id="healthFill"></div></div>
+        <span id="healthText" class="small">100</span>
+      </div>
+    </div>
+    <div class="chip">
+      <div class="label">SCORE</div>
+      <div id="score" class="value">0</div>
+      <div id="scoreBreak" class="tiny">embers 0 &middot; built 0 &middot; time 0s</div>
+    </div>
+    <div class="chip">
+      <div class="label">BLOCKS LEFT</div>
+      <div id="blocksLeft" class="value">0</div>
+    </div>
+    <div class="chip">
+      <div class="label">ERUPTION</div>
+      <div id="eruption" class="value">1:30</div>
+      <div id="eruptionNote" class="tiny">until the cone blows</div>
+    </div>
+    <div class="chip">
+      <div class="label">LAVA LINE</div>
+      <div id="lavaLine" class="value">0 m</div>
+      <div id="lavaNote" class="tiny">rising, always rising</div>
+    </div>
+  </div>
+
+  <div id="alert" class="hidden">ERUPTION</div>
+  <div id="toast"></div>
+  <div id="crosshair"><span></span><span></span></div>
+
+  <div id="hotbar"></div>
+  <div id="hint">LMB mine &middot; RMB build &middot; 1-9 pick block &middot; Space jump &middot; R restart</div>
+</div>
+
+<div id="title" class="screen">
+  <div class="panel titlePanel">
+    <p class="kicker">A VOLCANIC VOXEL SANDBOX</p>
+    <h1>GUNUNG API</h1>
+    <p class="tagline">One island. One waking mountain. Every ninety seconds the crater spills,<br>and the lava line climbs a little higher.</p>
+    <div class="howto">
+      <div class="how"><span class="keys">WASD</span><span>walk</span></div>
+      <div class="how"><span class="keys">Mouse</span><span>look around</span></div>
+      <div class="how"><span class="keys">LMB</span><span>mine a block</span></div>
+      <div class="how"><span class="keys">RMB</span><span>build a block</span></div>
+      <div class="how"><span class="keys">1-9</span><span>pick a block</span></div>
+      <div class="how"><span class="keys">Space</span><span>jump</span></div>
+      <div class="how"><span class="keys">Shift</span><span>sprint</span></div>
+      <div class="how"><span class="keys">R</span><span>restart</span></div>
+    </div>
+    <p class="brief">Mine ember ore for score. Stack obsidian from cooled lava. Build upward<br>before the rising lava line reaches your feet. The score is embers + blocks placed + seconds survived.</p>
+    <div class="buttons">
+      <button id="playBtn" class="primary">PLAY</button>
+      <button id="restartTitleBtn">RESTART WORLD</button>
+    </div>
+  </div>
+</div>
+
+<div id="pause" class="screen hidden">
+  <div class="panel smallPanel">
+    <h2>PAUSED</h2>
+    <p>Click resume to take the mouse back.</p>
+    <div class="buttons"><button id="resumeBtn" class="primary">RESUME</button></div>
+  </div>
+</div>
+
+<div id="lose" class="screen hidden">
+  <div class="panel smallPanel">
+    <p class="kicker">THE MOUNTAIN WON</p>
+    <h2 id="loseCause">You melted in the lava</h2>
+    <div class="stats">
+      <div><span class="label">SCORE</span><span id="loseScore" class="big">0</span></div>
+      <div><span class="label">EMBERS</span><span id="loseEmbers">0</span></div>
+      <div><span class="label">BLOCKS PLACED</span><span id="losePlaced">0</span></div>
+      <div><span class="label">TIME SURVIVED</span><span id="loseTime">0s</span></div>
+    </div>
+    <div class="buttons"><button id="restartBtn" class="primary">RESTART</button></div>
+    <p class="tiny">or press R</p>
+  </div>
+</div>
+
+<script src="./vendor/three.min.js"></script>
+<script src="./src/config.js"></script>
+<script src="./src/util.js"></script>
+<script src="./src/textures.js"></script>
+<script src="./src/worldgen.js"></script>
+<script src="./src/voxelworld.js"></script>
+<script src="./src/chunkmesh.js"></script>
+<script src="./src/particles.js"></script>
+<script src="./src/player.js"></script>
+<script src="./src/input.js"></script>
+<script src="./src/audio.js"></script>
+<script src="./src/eruption.js"></script>
+<script src="./src/hud.js"></script>
+<script src="./src/shots.js"></script>
+<script src="./src/main.js"></script>
+</body>
+</html>
